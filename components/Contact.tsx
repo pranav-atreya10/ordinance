@@ -16,9 +16,9 @@ export function Contact({ office }: { office: "construction" | "zoning" | "both"
           href={SITE.townshipUrl}
           target="_blank"
           rel="noreferrer"
-          className="group flex items-start gap-3 rounded-2xl border border-line bg-paper/60 p-4 transition hover:border-line-strong hover:bg-surface"
+          className="group flex items-start gap-3 rounded-lg border border-line bg-paper/60 p-4 transition hover:border-line-strong hover:bg-surface"
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface text-forest shadow-card">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface text-forest ">
             <Building size={17} />
           </span>
           <span className="min-w-0">

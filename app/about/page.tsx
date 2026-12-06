@@ -32,7 +32,7 @@ export default function AboutPage() {
           sign means digging through a long legal code. Ordinance gives you a plain-English starting point, and always sends you to the
           real source and the real people.
         </p>
-        <p className="rounded-2xl border border-amber/20 bg-amber-soft px-5 py-4 text-[15px] text-amber">{SITE.disclaimer}</p>
+        <p className="rounded-lg border border-amber/20 bg-amber-soft px-5 py-4 text-[15px] text-amber">{SITE.disclaimer}</p>
       </div>
 
       <h2 className="mt-14 font-serif text-[32px] leading-tight">How it works</h2>
@@ -55,7 +55,7 @@ export default function AboutPage() {
       </ul>
 
       <h2 className="mt-14 font-serif text-[32px] leading-tight">Sections in Ordinance</h2>
-      <ul className="mt-5 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+      <ul className="mt-5 divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
         {sections.map((s) => (
           <li key={s.file} className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="min-w-0 text-[15px]">
@@ -74,7 +74,7 @@ export default function AboutPage() {
         address is only stored if you type it in and choose “Save &amp; share” on a pre-check.
       </p>
 
-      <Link href="/ask" className="mt-12 inline-flex rounded-full bg-forest px-5 py-3 text-[15px] font-medium text-paper hover:bg-forest-deep">
+      <Link href="/ask" className="mt-12 inline-flex rounded-md bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-ink-2">
         Ask a question →
       </Link>
     </div>

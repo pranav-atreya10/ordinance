@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Staff dashboard", robots: { index: f
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="min-w-0 rounded-[22px] border border-line bg-surface p-5 shadow-card sm:p-6">
+    <section className="min-w-0 rounded-xl border border-line bg-surface p-5  sm:p-6">
       <h2 className="text-[12px] font-medium tracking-wider text-faint uppercase">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
@@ -53,19 +53,19 @@ export default async function StaffPage() {
       </div>
 
       {!authOn && (
-        <p className="mt-6 flex items-start gap-2.5 rounded-2xl border border-line bg-paper-2/60 px-4 py-3 text-[14px] text-muted">
+        <p className="mt-6 flex items-start gap-2.5 rounded-lg border border-line bg-paper-2/60 px-4 py-3 text-[14px] text-muted">
           <Lock size={17} className="mt-0.5 shrink-0" /> Staff login (Clerk) isn&apos;t set up yet, so this page only shows clearly fake sample data.
         </p>
       )}
       {authOn && !allowed && (
-        <p className="mt-6 flex items-start gap-2.5 rounded-2xl border border-line bg-paper-2/60 px-4 py-3 text-[14px] text-muted">
+        <p className="mt-6 flex items-start gap-2.5 rounded-lg border border-line bg-paper-2/60 px-4 py-3 text-[14px] text-muted">
           <Info size={17} className="mt-0.5 shrink-0" /> You&apos;re signed in as {email}, but you&apos;re not on the staff list, so you see sample data only.
         </p>
       )}
 
       <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map((k) => (
-          <div key={k.label} className="rounded-[20px] border border-line bg-surface p-5 shadow-card">
+          <div key={k.label} className="rounded-xl border border-line bg-surface p-5 ">
             <p className="text-[13px] text-muted">{k.label}</p>
             <p className="mt-2 font-serif text-[40px] leading-none tracking-[-0.02em] text-ink">{k.value}</p>
           </div>
@@ -88,7 +88,7 @@ export default async function StaffPage() {
                   <span className="font-mono text-[12.5px] text-muted tabular-nums">{s.count}</span>
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-paper-2">
-                  <div className="h-full rounded-full bg-forest" style={{ width: `${(s.count / maxSection) * 100}%` }} />
+                  <div className="h-full rounded-full bg-ink" style={{ width: `${(s.count / maxSection) * 100}%` }} />
                 </div>
               </li>
             ))}

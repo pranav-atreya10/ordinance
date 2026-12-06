@@ -12,12 +12,12 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  title: { default: "Ordinance — Livingston permits, in plain English", template: "%s · Ordinance" },
+  title: { default: "Ordinance: Livingston permits, in plain English", template: "%s · Ordinance" },
   description:
     "An unofficial, student-built helper that explains Livingston, NJ permit and zoning rules in plain English, with links to the exact code sections.",
 };
 
-export const viewport: Viewport = { themeColor: "#f6f4ee" };
+export const viewport: Viewport = { themeColor: "#fbfbfa" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const page = (

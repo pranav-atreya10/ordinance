@@ -56,7 +56,7 @@ export function AskExperience({ initialQuery = "" }: { initialQuery?: string }) 
           e.preventDefault();
           ask(q);
         }}
-        className="rounded-[24px] border border-line bg-surface p-4 shadow-card sm:p-6"
+        className="rounded-xl border border-line bg-surface p-4  sm:p-6"
       >
         <label htmlFor="q" className="sr-only">What do you want to build or do?</label>
         <textarea
@@ -72,7 +72,7 @@ export function AskExperience({ initialQuery = "" }: { initialQuery?: string }) 
           rows={3}
           maxLength={500}
           placeholder="What do you want to build or do? For example: “put up a 6-foot fence” or “open a bakery on Northfield Ave”"
-          className="w-full resize-none rounded-2xl border border-line-strong bg-paper/40 px-4 py-3.5 text-[17px] leading-relaxed text-ink outline-none placeholder:text-faint focus:border-forest/60 focus:bg-surface focus:ring-4 focus:ring-forest/10"
+          className="w-full resize-none rounded-lg border border-line-strong bg-paper/40 px-4 py-3.5 text-[17px] leading-relaxed text-ink outline-none placeholder:text-faint focus:border-forest/60 focus:bg-surface focus:ring-4 focus:ring-forest/10"
         />
         <div className="mt-3 flex flex-wrap gap-2">
           {EXAMPLES.map((ex) => (
@@ -94,7 +94,7 @@ export function AskExperience({ initialQuery = "" }: { initialQuery?: string }) 
           <button
             type="submit"
             disabled={loading || q.trim().length < 3}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-forest px-6 text-[15.5px] font-medium text-paper transition hover:bg-forest-deep disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-ink px-6 text-[15.5px] font-medium text-paper transition hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Reading the code…" : "Get my answer"} {!loading && <ArrowRight size={17} />}
           </button>
@@ -104,7 +104,7 @@ export function AskExperience({ initialQuery = "" }: { initialQuery?: string }) 
       <div ref={resultRef} className="scroll-mt-24">
         {loading && <AnswerSkeleton />}
         {error && (
-          <div role="alert" className="animate-rise flex items-start gap-3 rounded-2xl border border-rose/20 bg-rose-soft p-4 text-[15px] text-rose">
+          <div role="alert" className="animate-rise flex items-start gap-3 rounded-lg border border-rose/20 bg-rose-soft p-4 text-[15px] text-rose">
             <Alert size={19} className="mt-0.5 shrink-0" /> {error}
           </div>
         )}

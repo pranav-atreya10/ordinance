@@ -24,12 +24,12 @@ function Section({ icon: I, title, children }: { icon: typeof Doc; title: string
 export function AnswerCard({ answer, question }: { answer: Answer; question: string }) {
   const v = VERDICT[answer.verdict];
   return (
-    <article className="animate-rise overflow-hidden rounded-[24px] border border-line bg-surface shadow-lift">
+    <article className="animate-rise overflow-hidden rounded-xl border border-line bg-surface ">
       <header className="px-5 pt-5 pb-6 sm:px-7 sm:pt-6">
         <p className="text-[13px] text-muted">
           You asked: <span className="text-ink-2">“{question}”</span>
         </p>
-        <div className={`mt-4 flex items-start gap-3.5 rounded-2xl border p-4 sm:p-5 ${v.box}`}>
+        <div className={`mt-4 flex items-start gap-3.5 rounded-lg border p-4 sm:p-5 ${v.box}`}>
           <v.icon size={24} className={`mt-0.5 shrink-0 ${v.iconC}`} />
           <div>
             <p className="text-[12px] font-medium tracking-wider text-muted uppercase">Do I need a permit?</p>
@@ -95,7 +95,7 @@ export function AnswerCard({ answer, question }: { answer: Answer; question: str
       {(answer.sources.length > 0 || answer.notAddedYet.length > 0) && (
         <Section icon={Doc} title="Sources">
           {answer.sources.length > 0 && (
-            <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
+            <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line">
               {answer.sources.map((s) => (
                 <li key={s.section}>
                   <a href={s.url} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-paper/70">
@@ -131,10 +131,10 @@ export function AnswerCard({ answer, question }: { answer: Answer; question: str
 
 export function AnswerSkeleton() {
   return (
-    <div className="overflow-hidden rounded-[24px] border border-line bg-surface p-5 shadow-card sm:p-7" aria-busy="true" aria-live="polite">
+    <div className="overflow-hidden rounded-xl border border-line bg-surface p-5  sm:p-7" aria-busy="true" aria-live="polite">
       <p className="sr-only">Reading the Livingston code…</p>
       <div className="skeleton h-3 w-48 rounded-full" />
-      <div className="mt-5 rounded-2xl bg-paper/70 p-5">
+      <div className="mt-5 rounded-lg bg-paper/70 p-5">
         <div className="skeleton h-3 w-28 rounded-full" />
         <div className="skeleton mt-3 h-6 w-64 rounded-full" />
         <div className="skeleton mt-4 h-3 w-full rounded-full" />

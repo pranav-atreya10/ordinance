@@ -3,9 +3,9 @@ import { Citation } from "./Citation";
 import { Alert, CheckCircle, Help, Info } from "./icons";
 
 const STATUS = {
-  ok: { label: "Looks OK", icon: CheckCircle, c: "text-forest", bg: "bg-forest-soft", emoji: "✅" },
-  warn: { label: "Might be a problem", icon: Alert, c: "text-amber", bg: "bg-amber-soft", emoji: "⚠️" },
-  missing: { label: "Needs info", icon: Help, c: "text-sky", bg: "bg-sky-soft", emoji: "❓" },
+  ok: { label: "Looks OK", icon: CheckCircle, c: "text-forest", bg: "bg-forest-soft" },
+  warn: { label: "Might be a problem", icon: Alert, c: "text-amber", bg: "bg-amber-soft" },
+  missing: { label: "Needs info", icon: Help, c: "text-sky", bg: "bg-sky-soft" },
 } as const;
 
 function Item({ item }: { item: PrecheckItem }) {
@@ -19,7 +19,7 @@ function Item({ item }: { item: PrecheckItem }) {
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <p className="text-[15.5px] font-medium text-ink">{item.title}</p>
           <span className={`text-[11.5px] font-medium tracking-wide uppercase ${s.c}`}>
-            <span className="hidden print:inline">{s.emoji} </span>
+            
             {s.label}
           </span>
         </div>
@@ -41,7 +41,7 @@ export function ProjectSummary({ project, address }: { project: PrecheckProject;
     ...(address ? [["Address", address]] : []),
   ];
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
       {rows.map(([k, v]) => (
         <div key={k} className="bg-surface px-4 py-3">
           <dt className="text-[11.5px] tracking-wider text-faint uppercase">{k}</dt>
@@ -64,7 +64,7 @@ export function PrecheckReport({ result }: { result: PrecheckResult }) {
   const count = (s: PrecheckItem["status"]) => result.items.filter((i) => i.status === s).length;
 
   return (
-    <article className="animate-rise overflow-hidden rounded-[24px] border border-line bg-surface shadow-lift print:shadow-none">
+    <article className="animate-rise overflow-hidden rounded-xl border border-line bg-surface  print:shadow-none">
       <header className="px-5 pt-5 pb-5 sm:px-6 sm:pt-6">
         <p className="text-[12px] font-medium tracking-wider text-faint uppercase">Pre-check results</p>
         <p className="mt-2 text-[16px] leading-relaxed text-ink-2">{result.summary}</p>

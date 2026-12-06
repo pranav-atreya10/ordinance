@@ -80,7 +80,7 @@ export function PrecheckExperience() {
 
   return (
     <div className="space-y-8">
-      <form onSubmit={run} className="space-y-7 rounded-[24px] border border-line bg-surface p-5 shadow-card sm:p-7 print:hidden">
+      <form onSubmit={run} className="space-y-7 rounded-xl border border-line bg-surface p-5  sm:p-7 print:hidden">
         <fieldset>
           <legend className="text-[13.5px] font-medium text-ink-2">What kind of project?</legend>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -136,7 +136,7 @@ export function PrecheckExperience() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-forest px-6 text-[15.5px] font-medium text-paper transition hover:bg-forest-deep disabled:opacity-50"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-ink px-6 text-[15.5px] font-medium text-paper transition hover:bg-ink-2 disabled:opacity-50"
           >
             {loading ? "Checking…" : "Check my project"} {!loading && <ArrowRight size={17} />}
           </button>
@@ -146,7 +146,7 @@ export function PrecheckExperience() {
       <div ref={ref} className="scroll-mt-24 space-y-5">
         {loading && <AnswerSkeleton />}
         {error && (
-          <div role="alert" className="flex items-start gap-3 rounded-2xl border border-rose/20 bg-rose-soft p-4 text-[15px] text-rose print:hidden">
+          <div role="alert" className="flex items-start gap-3 rounded-lg border border-rose/20 bg-rose-soft p-4 text-[15px] text-rose print:hidden">
             <Alert size={19} className="mt-0.5 shrink-0" /> {error}
           </div>
         )}
@@ -158,7 +158,7 @@ export function PrecheckExperience() {
               <div className="h-5" />
             </div>
             <PrecheckReport result={result} />
-            <div className="rounded-[24px] border border-line bg-surface p-5 shadow-card sm:p-6 print:hidden">
+            <div className="rounded-xl border border-line bg-surface p-5  sm:p-6 print:hidden">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-[15px] font-medium text-ink">Bring this to the township office</p>
