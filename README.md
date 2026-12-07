@@ -9,7 +9,7 @@ apply (with links to the exact section on eCode360), what you'll need, and who t
 <!-- Add screenshots here: docs/home.png, docs/ask.png, docs/staff.png -->
 
 ## Waitlist mode
-The site is currently a waitlist page. Emails go in the `waitlist` table (needs `DATABASE_URL`, then `npm run db:setup`).
+The site is currently a waitlist page. Set `NEXT_PUBLIC_WAITLIST_FORM_URL` (a Formspree link) to get signups by email, or use `DATABASE_URL` and `npm run db:setup` to store them in the `waitlist` table.
 The ask, pre-check and staff pages and their APIs are closed until you set `WAITLIST_MODE=off`.
 
 ## Features

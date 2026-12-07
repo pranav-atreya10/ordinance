@@ -12,14 +12,17 @@ export function WaitlistForm() {
     e.preventDefault();
     setState("sending");
     try {
-      const res = await fetch("/api/waitlist", {
+      // If a Formspree link is set, signups go to the owner's inbox. Otherwise use our own database route.
+      const formUrl = process.env.NEXT_PUBLIC_WAITLIST_FORM_URL;
+      const honeypot = (e.currentTarget as HTMLFormElement).website?.value ?? "";
+      const res = await fetch(formUrl || "/api/waitlist", {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, website: (e.currentTarget as HTMLFormElement).website?.value ?? "" }),
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(formUrl ? { email, _gotcha: honeypot } : { email, website: honeypot }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) return setState("done");
-      setMsg(data.error || "Something went wrong. Please try again.");
+      if (res.ok && (data.ok || formUrl)) return setState("done");
+      setMsg(data.error || data.errors?.[0]?.message || "Something went wrong. Please try again.");
       setState("error");
     } catch {
       setMsg("Could not reach the server. Please try again.");
