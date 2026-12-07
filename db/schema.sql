@@ -31,3 +31,11 @@ create table if not exists ai_usage (
 );
 create index if not exists ai_usage_day on ai_usage(day);
 create index if not exists questions_created on questions(created_at);
+
+-- Waitlist signups from the home page. Email only.
+create table if not exists waitlist (
+  id          bigserial primary key,
+  email       text not null,
+  created_at  timestamptz not null default now()
+);
+create unique index if not exists waitlist_email on waitlist (lower(email));

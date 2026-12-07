@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { HeroAsk } from "@/components/HeroAsk";
+import { HeroIllustration, StaffChartArt, StepArt } from "@/components/Graphics";
 import { Reveal } from "@/components/Reveal";
+import { WaitlistForm } from "@/components/WaitlistForm";
 
 const steps = [
-  { title: "Ask in your own words", body: "Something like “Can I put a shed in my backyard?” Add your zone if you know it." },
-  { title: "We find the sections", body: "Ordinance matches your question to Livingston code sections that were pasted in by hand." },
-  { title: "Read a plain answer", body: "Every rule is cited and linked. If the rules don't cover it, it says so." },
+  { kind: "ask" as const, title: "Ask in your own words", body: "Something like “Can I put a shed in my backyard?” Add your zone if you know it." },
+  { kind: "find" as const, title: "We find the sections", body: "Ordinance matches your question to Livingston code sections that were pasted in by hand." },
+  { kind: "answer" as const, title: "Read a plain answer", body: "Every rule is cited and linked. If the rules don't cover it, it says so." },
 ];
 
 const limits = [
@@ -24,18 +25,24 @@ export default function Home() {
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]"
           style={{ background: "radial-gradient(ellipse 60% 60% at 30% 0%, rgb(180 150 100 / 0.05), transparent 70%)" }}
         />
-        <div className="mx-auto max-w-6xl px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32">
-          <p className="animate-rise text-[13px] text-muted">For Livingston, NJ residents and small businesses</p>
-          <h1 className="animate-rise mt-5 max-w-3xl font-serif text-[48px] leading-[1.05] tracking-[-0.03em] text-ink [animation-delay:60ms] sm:text-[72px]">
-            Know the permit rules before you build.
-          </h1>
-          <p className="animate-rise mt-6 max-w-xl text-[17px] leading-relaxed text-muted [animation-delay:120ms]">
-            Say what you want to do. Ordinance reads the township code and tells you, in plain English, whether you likely need a
-            permit and which rules apply.
-          </p>
-          <div className="animate-rise mt-10 max-w-2xl [animation-delay:180ms]">
-            <HeroAsk />
-            <p className="mt-5 text-[13.5px] text-muted">Free. No sign-up. Says “I don&apos;t know” when it isn&apos;t sure.</p>
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-24 sm:px-6 sm:pt-24 sm:pb-32 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <p className="animate-rise text-[13px] text-muted">Coming soon for Livingston, NJ residents and small businesses</p>
+            <h1 className="animate-rise mt-5 max-w-3xl font-serif text-[48px] leading-[1.05] tracking-[-0.03em] text-ink [animation-delay:60ms] sm:text-[64px]">
+              Know the permit rules before you build.
+            </h1>
+            <p className="animate-rise mt-6 max-w-xl text-[17px] leading-relaxed text-muted [animation-delay:120ms]">
+              Ordinance is almost ready. Say what you want to do and it reads the township code and tells you, in plain English, whether you likely need a
+              permit and which rules apply. Join the waitlist and we&apos;ll email you when it opens.
+            </p>
+            <div className="animate-rise mt-10 max-w-2xl [animation-delay:180ms]">
+              <div id="waitlist" className="scroll-mt-24">
+                <WaitlistForm />
+              </div>
+            </div>
+          </div>
+          <div className="animate-rise mx-auto w-full max-w-md [animation-delay:240ms] lg:max-w-none">
+            <HeroIllustration className="h-auto w-full" />
           </div>
         </div>
       </section>
@@ -49,22 +56,15 @@ export default function Home() {
             <li key={s.title}>
               <Reveal index={i} className="h-full">
                 <div className="h-full rounded-xl border border-line bg-surface p-7">
-                  <span className="font-mono text-[12px] text-faint">0{i + 1}</span>
-                  <h3 className="mt-8 text-[17px] font-semibold tracking-[-0.01em]">{s.title}</h3>
+                  <StepArt kind={s.kind} />
+                  <span className="mt-6 block font-mono text-[12px] text-faint">0{i + 1}</span>
+                  <h3 className="mt-2 text-[17px] font-semibold tracking-[-0.01em]">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
                 </div>
               </Reveal>
             </li>
           ))}
         </ol>
-        <Reveal className="mt-6">
-          <p className="text-[15px] text-muted">
-            Already have a plan?{" "}
-            <Link href="/precheck" className="font-medium text-ink underline underline-offset-4 decoration-line-strong hover:decoration-ink">
-              Run a pre-check
-            </Link>
-          </p>
-        </Reveal>
       </section>
 
       <section className="mx-auto mt-32 max-w-6xl px-4 sm:px-6">
@@ -89,14 +89,12 @@ export default function Home() {
           </Reveal>
           <Reveal index={1} className="h-full">
             <div className="flex h-full flex-col rounded-xl border border-line bg-surface p-8 sm:p-10">
-              <span className="w-fit rounded-full bg-sky-soft px-2.5 py-1 text-[11px] font-medium tracking-[0.05em] text-sky uppercase">Township staff</span>
-              <h2 className="mt-5 font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">See what residents are confused about</h2>
+              <StaffChartArt />
+              <span className="mt-6 w-fit rounded-full bg-sky-soft px-2.5 py-1 text-[11px] font-medium tracking-[0.05em] text-sky uppercase">Township staff</span>
+              <h2 className="mt-4 font-serif text-[26px] leading-[1.15] tracking-[-0.02em]">See what residents are confused about</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                A private dashboard shows the most-asked questions, the code sections people ask about, and the questions the rules couldn&apos;t answer.
+                A private dashboard will show the most-asked questions, the code sections people ask about, and the questions the rules couldn&apos;t answer.
               </p>
-              <Link href="/staff" className="btn mt-8 inline-flex w-fit md:mt-auto items-center rounded-md bg-ink px-4 py-2.5 text-[14.5px] font-medium text-white hover:bg-ink-2">
-                View the demo
-              </Link>
             </div>
           </Reveal>
         </div>

@@ -9,7 +9,18 @@ const withClerk = clerkMiddleware(async (auth, req) => {
 });
 
 // Clerk only runs once its keys are added. Until then /staff shows sample data only.
+// While the site is a waitlist, the app pages and the AI endpoints are closed.
+// Set WAITLIST_MODE=off to open them again.
+const waitlistOnly = process.env.WAITLIST_MODE !== "off";
+const closedPages = /^\/(ask|precheck|staff|sign-in)(\/|$)/;
+const closedApi = /^\/api\/(ask|precheck|feedback)(\/|$)/;
+
 export default function proxy(req: NextRequest, ev: NextFetchEvent) {
+  if (waitlistOnly) {
+    const { pathname } = req.nextUrl;
+    if (closedApi.test(pathname)) return NextResponse.json({ error: "Not open yet" }, { status: 404 });
+    if (closedPages.test(pathname)) return NextResponse.redirect(new URL("/", req.url));
+  }
   return enabled ? withClerk(req, ev) : NextResponse.next();
 }
 

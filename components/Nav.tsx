@@ -6,11 +6,7 @@ import { useState } from "react";
 import { ArrowRight, Close, Menu } from "./icons";
 import { Logo } from "./Logo";
 
-const LINKS = [
-  { href: "/precheck", label: "Pre-check" },
-  { href: "/staff", label: "For staff" },
-  { href: "/about", label: "About" },
-];
+const LINKS = [{ href: "/about", label: "About" }];
 
 export function Nav() {
   const path = usePathname();
@@ -34,8 +30,8 @@ export function Nav() {
               </Link>
             );
           })}
-          <Link href="/ask" className="btn inline-flex items-center gap-1.5 rounded-md bg-ink px-3.5 py-2 text-[14px] font-medium text-white hover:bg-ink-2">
-            Ask a question
+          <Link href="/#waitlist" className="btn inline-flex items-center gap-1.5 rounded-md bg-ink px-3.5 py-2 text-[14px] font-medium text-white hover:bg-ink-2">
+            Join the waitlist
           </Link>
         </nav>
         <button
@@ -50,7 +46,7 @@ export function Nav() {
       </div>
       {open && (
         <nav className="animate-rise border-t border-line bg-paper px-4 pt-1 pb-4 md:hidden" aria-label="Mobile">
-          {[{ href: "/ask", label: "Ask a question" }, ...LINKS].map((l) => (
+          {[{ href: "/#waitlist", label: "Join the waitlist" }, ...LINKS].map((l) => (
             <Link
               key={l.href}
               href={l.href}

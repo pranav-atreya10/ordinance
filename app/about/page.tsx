@@ -74,8 +74,8 @@ export default function AboutPage() {
         address is only stored if you type it in and choose “Save &amp; share” on a pre-check.
       </p>
 
-      <Link href="/ask" className="mt-12 inline-flex rounded-md bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-ink-2">
-        Ask a question →
+      <Link href="/#waitlist" className="mt-12 inline-flex rounded-md bg-ink px-5 py-3 text-[15px] font-medium text-paper hover:bg-ink-2">
+        Join the waitlist →
       </Link>
     </div>
   );

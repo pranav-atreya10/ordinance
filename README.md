@@ -8,6 +8,10 @@ apply (with links to the exact section on eCode360), what you'll need, and who t
 
 <!-- Add screenshots here: docs/home.png, docs/ask.png, docs/staff.png -->
 
+## Waitlist mode
+The site is currently a waitlist page. Emails go in the `waitlist` table (needs `DATABASE_URL`, then `npm run db:setup`).
+The ask, pre-check and staff pages and their APIs are closed until you set `WAITLIST_MODE=off`.
+
 ## Features
 - **Ask** – plain-English answers that cite every rule. Says "I don't know" instead of guessing.
 - **Pre-checker** – checklist (✅ OK / ⚠️ might be a problem / ❓ needs info), PDF download, shareable link.
